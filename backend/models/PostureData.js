@@ -18,7 +18,7 @@ const postureDataSchema = new mongoose.Schema({
   },
   postureStatus: {
     type: String,
-    enum: ['Good', 'Slouching', 'Leaning Forward', 'Leaning Backward', 'Unknown'],
+    enum: ['Good', 'Slouching', 'Leaning Forward', 'Leaning Backward', 'Leaning Sideways', 'Unknown', 'Error'],
     default: 'Unknown'
   },
   score: {

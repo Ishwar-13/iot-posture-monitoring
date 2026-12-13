@@ -4,7 +4,7 @@ import PostureModel from './PostureModel';
 import Charts from './Charts';
 
 const Dashboard = ({ currentData, history }) => {
-  const { status, score, pitch, roll } = currentData;
+  const { status = 'Unknown', score = 100, pitch = 0, roll = 0 } = currentData || {};
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -12,6 +12,7 @@ const Dashboard = ({ currentData, history }) => {
       case 'Slouching': return 'text-yellow-400';
       case 'Leaning Forward': return 'text-orange-400';
       case 'Leaning Backward': return 'text-orange-400';
+      case 'Leaning Sideways': return 'text-orange-400';
       default: return 'text-red-400';
     }
   };
@@ -70,11 +71,11 @@ const Dashboard = ({ currentData, history }) => {
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-gray-800/30 rounded-lg p-3 border border-gray-700/50">
               <p className="text-xs text-gray-400 mb-1">Pitch Angle</p>
-              <p className="text-lg font-semibold">{pitch.toFixed(1)}°</p>
+              <p className="text-lg font-semibold">{Number(pitch || 0).toFixed(1)}°</p>
             </div>
             <div className="bg-gray-800/30 rounded-lg p-3 border border-gray-700/50">
               <p className="text-xs text-gray-400 mb-1">Roll Angle</p>
-              <p className="text-lg font-semibold">{roll.toFixed(1)}°</p>
+              <p className="text-lg font-semibold">{Number(roll || 0).toFixed(1)}°</p>
             </div>
           </div>
         </div>

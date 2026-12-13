@@ -3,7 +3,7 @@ import { io } from 'socket.io-client';
 import Dashboard from './components/Dashboard';
 
 // In a real app, this would point to your backend server URL
-const SOCKET_URL = 'http://localhost:5000';
+const SOCKET_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 function App() {
   const [socket, setSocket] = useState(null);
@@ -18,6 +18,23 @@ function App() {
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
+    fetch(`${SOCKET_URL}/api/history`)
+      .then(res => (res.ok ? res.json() : []))
+      .then(items => {
+        if (Array.isArray(items) && items.length > 0) {
+          const formatted = [...items].reverse().map(item => ({
+            sensorData: item.sensorData || {},
+            pitch: 0,
+            roll: 0,
+            status: item.postureStatus || 'Unknown',
+            score: item.score ?? 100,
+            timestamp: item.timestamp
+          }));
+          setHistory(formatted);
+        }
+      })
+      .catch(() => {});
+
     const newSocket = io(SOCKET_URL);
     setSocket(newSocket);
 
